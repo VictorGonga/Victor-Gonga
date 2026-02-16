@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor Gonga - Portfólio de Vídeo e Fotografia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            font-weight: 300;
+        }
+
+        .destaque {
+            background: #ffcc00;
+            color: #1e1e2f;
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        /* Seções */
+        section {
+            padding: 3rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: #1e1e2f;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ffcc00;
+            margin: 0.5rem auto 0;
+        }
+
+        /* Cards de serviços */
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2a2a40;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .eventos-lista {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .evento-tag {
+            background: #1e1e2f;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* ----- GALERIA DE FOTOS (com lightbox) ----- */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            background: #ddd;
+        }
+
+        .galeria-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .descricao {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            text-align: center;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .galeria-item:hover .descricao {
+            transform: translateY(0);
+        }
+
+        .galeria-item.destaque {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .galeria-item.medio {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            .galeria-item.destaque,
+            .galeria-item.medio {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+        }
+
+        /* ----- SEÇÃO DE VÍDEOS (apenas links) ----- */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .video-card {
+            background: linear-gradient(145deg, #2a2a40, #1a1a2e);
+            border-radius: 12px;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            background: #1e1e2f;
+        }
+
+        .video-card i {
+            font-size: 4rem;
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover i {
+            transform: scale(1.1);
+            color: #ffcc00;
+        }
+
+        .video-card span {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .video-card .link-btn {
+            background: #ffcc00;
+            color: #1e1e2f;
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            margin-top: 0.5rem;
+        }
+
+        .video-card .link-btn:hover {
+            background: transparent;
+            color: #ffcc00;
+            border-color: #ffcc00;
+        }
+
+        /* Clientes */
+        .clientes-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .cliente-item {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e1e2f;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Sobre e contato */
+        .sobre {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contato-info span {
+            display: inline-block;
+            margin: 0.5rem 1rem;
+            background: #1e1e2f;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            transition: background 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+
+        .redes-sociais a {
+            display: inline-block;
+            margin: 0 0.8rem;
+            color: #1e1e2f;
+            font-size: 1.8rem;
+            transition: transform 0.3s;
+        }
+
+        .redes-sociais a:hover {
+            transform: scale(1.2);
+        }
+
+        footer {
+            background: #1e1e2f;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* ===== LIGHTBOX PARA IMAGENS ===== */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            backdrop-filter: blur(5px);
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-image {
+            display: block;
+            max-width: 100%;
+            max-height: 90vh;
+            border: 3px solid white;
+            border-radius: 4px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            background: none;
+            border: none;
+            padding: 0 10px;
+        }
+
+        .lightbox-close:hover {
+            color: #ffcc00;
+            transform: scale(1.2);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 50px;
+            color: white;
+            cursor: pointer;
+            padding: 20px;
+            user-select: none;
+            transition: 0.3s;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255,204,0,0.5);
+            color: #000;
+        }
+
+        .lightbox-nav.prev {
+            left: 20px;
+        }
+
+        .lightbox-nav.next {
+            right: 20px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-nav {
+                font-size: 30px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+        <title>Victor Gonga | Video Maker e Fotógrafo</title>
+    <header>
+        <h1>VICTOR GONGA</h1>
+        <p>Video Maker & Fotógrafo Profissional</p>
+        <div class="destaque">"Imagens que contam histórias"</div>
+    </header>
+
+    <!-- Serviços -->
+    <section id="servicos">
+        <h2>Serviços Oferecidos</h2>
+        <div class="servicos-grid">
+            <div class="card">
+                <h3>📹 Filmagens de Eventos</h3>
+                <p>Cobrimos:</p>
+                <div class="eventos-lista">
+                    <span class="evento-tag">Aniversário</span>
+                    <span class="evento-tag">Casamento</span>
+                    <span class="evento-tag">Gala</span>
+                    <span class="evento-tag">Outros</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>🎬 Vídeos Publicitários</h3>
+                <p>Produção de conteúdo para marcas, anúncios e redes sociais.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA DE FOTOS -->
+    <section id="galeria">
+        <h2>Meus Trabalhos em Imagens</h2>
+        <p style="text-align:center; margin-bottom:1rem;">Clique nas imagens para ampliar</p>
+        <div class="galeria">
+            <!-- Item 1 - Destaque -->
+            <div class="galeria-item destaque">
+                <img src="imagem/10n.JPG" alt="Conferência Tecno">
+                <div class="descricao">
+                    <h4>Conferência de apresentação de novos modelos da Tecno</h4>
+                    <p>Equipas da empresa Glóvel e a equipa da Tecno</p>
+                </div>
+            </div>
+            <!-- Item 2 - Médio -->
+            <div class="galeria-item medio">
+                <img src="imagem/1n.jpg" alt="Serviços de marketing">
+                <div class="descricao">
+                    <h4>Serviços</h4>
+                    <p>marketing</p>
+                </div>
+            </div>
+            <!-- Item 3 - Mini -->
+            <div class="galeria-item">
+                <img src="imagem/3n.jpg" alt="Studio TPA">
+                <div class="descricao">
+                    <h4>Studio da TPA</h4>
+                    <p>Victor Gonga, 2025</p>
+                </div>
+            </div>
+            <!-- Item 4 - Mini -->
+            <div class="galeria-item">
+                <img src="imagem/4n.jpg" alt="Gravação Glóvel">
+                <div class="descricao">
+                    <h4>Momento de Gravação de vídeos publicitários (empresa Glóvel)</h4>
+                    <p>Victor Gonga</p>
+                </div>
+            </div>
+            <!-- Item 5 - Médio -->
+            <div class="galeria-item medio">
+                <img src="imagem/5n.JPG" alt="Aniversário Glóvel">
+                <div class="descricao">
+                    <h4>9ª Aniversário da Glóvel</h4>
+                    <p>Equipa de marketing com o Ceo da Glóvel</p>
+                </div>
+            </div>
+            <!-- Item 6 - Mini -->
+            <div class="galeria-item">
+                <img src="imagem/2n.jpg" alt="Gravação Glóvel 2">
+                <div class="descricao">
+                    <h4>Momentos de gravação de vídeos publicitários da empresa Glóvel</h4>
+                    <p>Victor Gonga e Tarcisa</p>
+                </div>
+            </div>
+            <!-- Item 7 - Destaque -->
+            <div class="galeria-item destaque">
+                <img src="imagem/11n.jpeg" alt="Gestor de Mídias">
+                <div class="descricao">
+                    <h4>Gestor de Mídias Sociais</h4>
+                    <p>Victor Gonga</p>
+                </div>
+            </div>
+            <!-- Item 8 - Mini -->
+            <div class="galeria-item">
+                <img src="imagem/7n.JPG" alt="Victor Gonga profissional">
+                <div class="descricao">
+                    <h4>Video maker profissional, empreendedor</h4>
+                    <p>Victor Gonga</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Vídeos (apenas links para suas redes) -->
+    <section id="videos">
+        <h2>Vídeos Recentes</h2>
+        <div class="videos-grid">
+            <!-- YouTube -->
+            <a href="https://youtube.com/@vg-sobrepc.programing?si=w8-4V9KzHCTGyn6L" target="_blank" class="video-card">
+                <i class="fab fa-youtube"></i>
+                <span>Meu Canal no YouTube</span>
+                <span class="link-btn">Visitar canal</span>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/r/1Bw3Fbka4m/?mibextid=wwXIfr" target="_blank" class="video-card">
+                <i class="fab fa-facebook"></i>
+                <span>Assista no Facebook</span>
+                <span class="link-btn">Abrir vídeo</span>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://vt.tiktok.com/ZSmkYhs5F/" target="_blank" class="video-card">
+                <i class="fab fa-tiktok"></i>
+                <span>Assista no TikTok</span>
+                <span class="link-btn">Abrir vídeo</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Clientes -->
+    <section id="clientes">
+        <h2>Empresas Parceiras</h2>
+        <div class="clientes-grid">
+            <div class="cliente-item">Glóvel</div>
+            <div class="cliente-item">Sino-África</div>
+            <div class="cliente-item">Holinkid</div>
+            <div class="cliente-item">Eletronline</div>
+             <div class="cliente-item">Atour Hotel</div>
+        </div>
+    </section>
+
+    <!-- Sobre e Contato -->
+    <section id="sobre">
+        <h2>Sobre Victor Gonga</h2>
+        <div class="sobre">
+            <p>Olá! Sou Victor, produtor de vídeo e fotógrafo apaixonado por capturar momentos únicos. Com anos de experiência em eventos sociais e corporativos, busco sempre contar histórias através das minhas lentes.</p>
+            <p>Já trabalhei para empresas como Glóvel e Sino-África, além de dezenas de clientes particulares. Ofereço também cursos de marketing digital para quem quer começar no mundo dos anúncios online.</p>
+            <div class="contato-info">
+                <span><i class="fas fa-phone-alt"></i> 944380281</span>
+                <span><i class="fas fa-phone-alt"></i> 957686631</span>
+            </div>
+            <a href="https://wa.me/244944380281?text=Olá%20Victor,%20vi%20seu%20portfólio%20e%20quero%20contratar%20seus%20serviços!" class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Contratar no WhatsApp
+            </a>
+            <div class="redes-sociais">
+                <a href="https://youtube.com/@vg-sobrepc.programing?si=w8-4V9KzHCTGyn6L" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.facebook.com/share/r/1Bw3Fbka4m/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://vt.tiktok.com/ZSmkYhs5F/" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/victorgong60?igsh=MWtuYmtxbmZucDRhbQ%3D%3D&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Victor Gonga. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- LIGHTBOX PARA IMAGENS -->
+    <div class="lightbox-overlay" id="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" id="lightbox-close">&times;</span>
+            <img class="lightbox-image" id="lightbox-image" src="" alt="">
+            <div class="lightbox-nav prev" id="lightbox-prev">&#10094;</div>
+            <div class="lightbox-nav next" id="lightbox-next">&#10095;</div>
+            <div class="lightbox-counter" id="lightbox-counter">1 / 8</div>
+        </div>
+    </div>
+
+    <script>
+        // Lightbox para imagens (funcionalidade mantida)
+        (function() {
+            const galleryItems = document.querySelectorAll('.galeria-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-image');
+            const closeBtn = document.getElementById('lightbox-close');
+            const prevBtn = document.getElementById('lightbox-prev');
+            const nextBtn = document.getElementById('lightbox-next');
+            const counter = document.getElementById('lightbox-counter');
+
+            let currentIndex = 0;
+            const images = [];
+
+            galleryItems.forEach((item, index) => {
+                const img = item.querySelector('img');
+                if (img) {
+                    images.push({
+                        src: img.src,
+                        alt: img.alt
+                    });
+                }
+
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const imgElement = this.querySelector('img');
+                    if (imgElement) {
+                        currentIndex = images.findIndex(img => img.src === imgElement.src);
+                        if (currentIndex === -1) currentIndex = 0;
+                        updateLightbox();
+                        lightbox.style.display = 'flex';
+                    }
+                });
+            });
+
+            function updateLightbox() {
+                if (images.length > 0) {
+                    lightboxImg.src = images[currentIndex].src;
+                    lightboxImg.alt = images[currentIndex].alt;
+                    counter.textContent = `${currentIndex + 1} / ${images.length}`;
+                }
+            }
+
+            function closeLightbox() {
+                lightbox.style.display = 'none';
+            }
+
+            function prevImage() {
+                if (images.length > 0) {
+                    currentIndex = (currentIndex - 1 + images.length) % images.length;
+                    updateLightbox();
+                }
+            }
+
+            function nextImage() {
+                if (images.length > 0) {
+                    currentIndex = (currentIndex + 1) % images.length;
+                    updateLightbox();
+                }
+            }
+
+            closeBtn.addEventListener('click', closeLightbox);
+            prevBtn.addEventListener('click', prevImage);
+            nextBtn.addEventListener('click', nextImage);
+
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (lightbox.style.display === 'flex') {
+                    if (e.key === 'Escape') {
+                        closeLightbox();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevImage();
+                    } else if (e.key === 'ArrowRight') {
+                        nextImage();
+                    }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
